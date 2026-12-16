@@ -37,7 +37,14 @@ jobs:
       - name: Wrap with Capacitor & add Android
         run: |
           npm install --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          npx cap init "Nexus Browser" "com.conceptnexus.nexusbrowser" --web-dir dist
+          rm -f capacitor.config.ts
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.conceptnexus.nexusbrowser",
+            "appName": "Nexus Browser",
+            "webDir": "dist"
+          }
+          EOF
           npx cap add android
           npx cap sync android
 
